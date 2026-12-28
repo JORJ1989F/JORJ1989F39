@@ -12,10 +12,10 @@ Tested on December 28, 2026, against build 11. The same tests were run on both b
 | Crashes and loops | Damaged saves, losing the graphics chip, odd window sizes, drawing while idle, sound while paused | 19 of 21 | 21 of 21 |
 | Seamrippers 1B | All 326 animals load, memory stays level | 10 of 10 | 10 of 10 |
 | Plush Bedlam '99 | Every arena and match type, 21 matches in a row | 36 of 38 (one was a mistake in the test) | 38 of 38 |
-| 1B and Bedlam menus | Both games' new menus clicked through on desktop, upright phone and sideways phone; keyboard, picture picker, a match started and quit | not run: new menus | TWO12 |
+| 1B and Bedlam menus | Both games' new menus clicked through on desktop, upright phone and sideways phone; keyboard, picture picker, a match started and quit | not run: new menus | 14 of 14 |
 | Menus | Every button in every game clicked on desktop and phone, keyboard, contrast, corners, stamp | not run: new menus | 26 of 26 |
 
-Build 12 passes all TOTAL checks. The last two rows were finished later the same day, when Seamrippers 1B and Plush Bedlam got their new menus.
+Build 12 passes all 238 checks. The last two rows were finished later the same day, when Seamrippers 1B and Plush Bedlam got their new menus.
 
 ## What was fixed
 
