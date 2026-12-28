@@ -27,6 +27,8 @@ Every menu is a sheet of the game's own cloth, hemmed down one side, with a need
 - `games/seamrippers-beta/art/places/`: a picture of each of the 92 levels, slopes and events, named by its id. A new place needs one, 320 by 200.
 - `games/seamrippers-beta/art/pieces.webp`: the 24 room pieces, in the order of `PIECES` in `js/rooms.js`.
 
+Seamrippers 1B and Plush Bedlam '99 have their own look. 1B keeps everything on one strip of denim down the left (`games/seamrippers-1b/seam1b.css`). Plush Bedlam's menus are fight posters on ring canvas, cut with pinking shears (`games/plush-bedlam-beta/ui.css`). Its match and venue are chosen from pictures (`js/pick.js`), which are in `games/plush-bedlam-beta/art/places/`, one for each venue.
+
 ## The riders
 
 Games 1 to 8 have 338 riders: the first crew of 12, and 326 more from house cats to trilobites. Each has its own look, stance, stats, specials, story and two signature moves, and all 326 are open from the start. **All 338 riders** on the rider page opens the toy shelf, where they are sorted into groups and can be searched. Races, competitions and the title screen use them too. The wrestling game keeps its own cast of 192.

@@ -8,4 +8,5 @@ Skateboarding with 326 sewn animals, each with a name, a story and a park of its
 | --- | --- | --- |
 | three.js r170 | MIT | `vendor/LICENSE-three.txt` |
 | Bagel Fat One | SIL Open Font License 1.1 | `fonts/LICENSE-bagel-fat-one.txt` |
+| Sofia Sans Extra Condensed | SIL Open Font License 1.1 | `fonts/LICENSE-sofia-sans.txt` |
 | Figtree | SIL Open Font License 1.1 | `fonts/LICENSE-figtree.txt` |

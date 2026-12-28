@@ -1,19 +1,102 @@
-/* What joins Seamrippers 1B to the other nine games: its typefaces, kept here instead of downloaded, and the sewn hoop it opens through.
+/* Seamrippers 1B: everything on top of the picture.
+   One strip of the game's own cloth down the left holds who is riding, what you are doing and the settings,
+   so the park and the animal keep the rest. On a phone held upright the strip lies across the top.
    Produced by Jack Orville Rose Jr */
 @font-face{font-family:'Bagel Fat One';font-weight:400;font-display:swap;src:url(fonts/bagel-fat-one.woff2) format('woff2')}
+@font-face{font-family:'Sofia Sans XC';font-weight:700;font-display:swap;src:url(fonts/sofia-sans-xc-700.woff2) format('woff2')}
+@font-face{font-family:'Sofia Sans XC';font-weight:900;font-display:swap;src:url(fonts/sofia-sans-xc-900.woff2) format('woff2')}
 @font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(fonts/figtree-500.woff2) format('woff2')}
 @font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(fonts/figtree-700.woff2) format('woff2')}
-body{background:#24447a}
+:root{
+ --cloth:#24447a;   /* the denim */
+ --deep:#1a3360;    /* denim in shade: things you can press */
+ --chalk:#fdf6e6;   /* words on denim, and the snack tray */
+ --tape:#ffc94a;    /* the tape measure: whatever is chosen */
+ --felt:#c5352b;    /* red felt: the one button that sends you on */
+ --ink:#1b2438;     /* words on chalk or tape */
+ --weave:repeating-linear-gradient(45deg,#ffffff0b 0 1px,#0000 1px 4px);
+ --d:"Bagel Fat One","Arial Black",sans-serif;--c:"Sofia Sans XC","Arial Narrow",sans-serif;--b:Figtree,system-ui,sans-serif;
+ --hit:36px;--sw:clamp(236px,25cqw,340px);--sb:0px}
+@media(pointer:coarse){:root{--hit:44px;--sb:max(18px,env(safe-area-inset-bottom,0px))}}
+*{box-sizing:border-box;min-width:0;border-radius:0}
+html,body{height:100%}
+body{margin:0;background:var(--cloth);color:var(--chalk);font:500 15px/1.4 var(--b);overflow:hidden;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}h1,h2,.trick,.score{font-family:var(--d);font-weight:400;line-height:1.05}
+button,select{font:700 19px/1 var(--c);letter-spacing:.01em;border:0;min-height:var(--hit);padding:0 12px;background:var(--deep);color:var(--chalk);cursor:pointer;touch-action:manipulation}
+button:hover,select:hover{background:#122749}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+[aria-pressed=true],[aria-current=true],[aria-pressed=true]:hover{background:var(--tape);color:var(--ink)}
+
+/* the strip of cloth, hemmed with two rows of thread */
+.side{position:fixed;left:0;top:0;bottom:0;width:var(--sw);z-index:1;display:flex;flex-direction:column;gap:clamp(8px,2.4cqh,18px);padding:clamp(12px,3cqh,26px) 24px calc(12px + var(--sb)) 16px;background:var(--weave),var(--cloth);box-shadow:6px 0 18px #0006;overflow-y:auto;scrollbar-width:none}
+.side::after{content:'';position:absolute;top:0;bottom:0;right:7px;width:6px;pointer-events:none;border:dashed #f3c98acc;border-width:0 1.5px}
+.game{display:block;font:400 clamp(15px,1.7cqw,21px)/1 var(--d);color:var(--tape)}.game i{font:800 .94em/1 var(--b)}
+h1{font-size:clamp(23px,3.1cqw,42px);margin:5px 0 6px}
+.top p{font-size:clamp(13.5px,1.2cqw,16px);line-height:1.35}
+.who{display:grid;grid-template-columns:auto 1fr auto;gap:3px}.who button{min-height:calc(var(--hit) + 10px)}#prev,#next{font:700 26px/1 var(--b);padding:0 11px 3px}
+#castb{white-space:nowrap;display:flex;align-items:center;gap:9px;padding:0 8px 0 0;text-align:left}#face{align-self:stretch;aspect-ratio:4/3;flex:none;background:url(thumbs.webp) 0 0/1800% 1900%}
+.tabs{display:grid;gap:3px}.tabs button{text-align:left;font-size:clamp(23px,2.5cqw,32px);font-weight:900;background:none;padding:0 10px;min-height:var(--hit)}.tabs button:hover{background:var(--deep)}.tabs [aria-pressed=true],.tabs [aria-pressed=true]:hover{background:var(--tape)}
+.step{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:3px}.step button,.step select{font-size:16px;padding:0 8px;text-align:left;width:100%}
+
+/* playing */
+.hud{position:fixed;left:calc(var(--sw) + 20px);bottom:16px;max-width:46cqw;pointer-events:none;text-shadow:0 2px 10px #000b}
+.score{font-size:clamp(30px,4.6cqw,54px)}.trick{font-size:clamp(17px,2.4cqw,28px);color:var(--tape);min-height:1.2em}
+.pad{position:fixed;right:14px;bottom:calc(14px + var(--sb));display:grid;grid-template-columns:repeat(2,minmax(78px,1fr));gap:4px}.pad button{background:#1a3360e6;min-height:max(44px,var(--hit))}.pad .stand{grid-column:1/-1}.pad button:active,.steer button:active{background:var(--tape);color:var(--ink)}
+.steer{position:fixed;left:calc(var(--sw) + 14px);bottom:calc(14px + var(--sb));display:none;gap:4px}.steer button{min-width:70px;min-height:54px;background:#1a3360e6}
+@media(pointer:coarse){.steer{display:flex}.hud{bottom:92px}}
+
+/* the demo: which trick, how it is done, and the whole reel */
+.demo{position:fixed;left:var(--sw);right:0;bottom:0;z-index:0;padding:70px 16px calc(12px + var(--sb)) 20px;background:linear-gradient(#1b243800,#1b2438d9 62%)}
+.demo h2{font-size:clamp(26px,4.6cqw,54px)}.demo p{margin:3px 0 9px;font-weight:700;font-size:clamp(15px,1.5cqw,19px);color:var(--tape)}
+.reel{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;margin-right:-16px}.reel button{flex:none}
+
+/* meeting them: a page of notes */
+.card{position:fixed;right:0;top:0;bottom:0;width:clamp(250px,31cqw,410px);overflow:auto;scrollbar-width:thin;background:var(--chalk);color:var(--ink);padding:clamp(14px,3cqh,28px) 18px calc(18px + var(--sb));box-shadow:-6px 0 18px #0006}
+.card h2{font-size:clamp(21px,2.2cqw,29px)}.card p{margin:7px 0 12px}.dim{color:#4b5468}
+.emo{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:14px}
+.card label{font:700 19px/1 var(--c)}.two{display:grid;grid-template-columns:3fr 2fr;gap:3px;margin:5px 0 12px}.two select{width:100%;font-size:17px;padding:0 6px}
+.card ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:3px}.card li{padding:8px 10px;color:#fff;font:700 19px/1.1 var(--c)}.card li small{display:block;font:500 13px/1.3 var(--b);margin-top:2px}
+
+/* the cast */
+dialog{border:0;padding:0;background:var(--weave),var(--cloth);color:var(--chalk);width:min(1180px,100cqw);max-width:none;height:min(900px,100cqh);max-height:none;margin:auto}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0b1220b8}
+.ph{display:flex;gap:6px;align-items:center;padding:14px 16px 12px;flex-wrap:wrap;border-bottom:1.5px dashed #f3c98acc}.ph h2{font-size:27px;margin-right:12px}.ph input{flex:1 1 200px}
+input{font:500 17px var(--b);min-height:max(40px,var(--hit));border:0;padding:0 12px;background:var(--chalk);color:var(--ink)}input::placeholder{color:#59627a}
+.grid{flex:1;overflow-y:auto;padding:12px 16px 34px;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px 6px;align-content:start;grid-auto-rows:max-content}
+.grid button{display:block;min-height:0;padding:0 0 7px;text-align:left;background:none;line-height:1.1}.grid button:hover{background:var(--deep)}.grid [aria-current=true],.grid [aria-current=true]:hover{background:var(--tape)}
+.grid i{display:block;aspect-ratio:4/3;background:url(thumbs.webp) 0 0/1800% 1900%;margin-bottom:6px}.grid b{display:block;font:700 19px/1.05 var(--c);padding:0 6px;overflow-wrap:anywhere}.grid small{display:block;font:500 13px/1.3 var(--b);padding:1px 6px 0}
+.grid button:focus{outline:3px solid var(--tape);outline-offset:2px}
+.grid:not(:has(button:not([hidden])))::before{content:'No rider by that name. Try an animal, a job or a single letter.';grid-column:1/-1;padding:30px 0;font:700 22px/1.3 var(--c)}
+#busy{position:fixed;inset:auto 0 45%;margin:auto;width:max-content;max-width:90cqw;background:var(--chalk);color:var(--ink);padding:14px 22px;font:700 22px/1.2 var(--c);z-index:3}
+
+/* a wide, low window or a phone on its side */
+@container (max-height:480px) and (orientation:landscape){.tabs{grid-template-columns:repeat(3,1fr)}.tabs button{text-align:center;font-size:21px;padding:0 4px;background:var(--deep)}.side{gap:8px;padding-top:10px}h1{font-size:23px;margin:3px 0 4px}.top p{font-size:13.5px;line-height:1.3}.card{width:clamp(240px,34cqw,300px)}#castb{font-size:17px;gap:6px;white-space:nowrap}#prev,#next{padding:0 8px 3px}.step button{white-space:nowrap}}
+/* a phone held upright: the strip lies across the top */
+@container (orientation:portrait){
+ .side{right:0;bottom:auto;width:auto;padding:12px 14px 20px;gap:8px;overflow:visible;box-shadow:0 6px 18px #0006}.side::after{top:auto;left:0;right:0;bottom:6px;width:auto;height:6px;border-width:1.5px 0}
+ h1{font-size:27px;margin:3px 0 4px;padding-right:44px}.tabs{grid-template-columns:repeat(3,1fr)}.tabs button{text-align:center;background:var(--deep);padding:0 4px}
+ .step{grid-template-columns:repeat(4,auto);margin:0}.step button,.step select{font-size:15.5px;padding:0 5px;text-align:center;white-space:nowrap}
+ .hud{left:16px;bottom:270px;max-width:80cqw}.steer{left:14px}.demo{left:0;padding-left:16px}
+ body:has(#card:not([hidden])):not(.sm) canvas{transform:translateY(92px)}
+ .card{left:0;right:0;top:auto;width:auto;max-height:33cqh}}
+@media(orientation:portrait){dialog{height:100dvh;width:100%}}
+
+/* the box: the whole game on a third of the page (../seamrippers-beta/js/box.js) */
+#box{position:fixed;inset:0;overflow:hidden;container-type:size;contain:strict}
+.bx3 body,body.sm{background:var(--cloth) repeating-linear-gradient(45deg,#ffffff0a 0 3px,#0000 3px 6px)}
+.bx3 #box{inset:auto;left:21.13%;top:21.13%;width:57.74%;height:57.74%;outline:3px dashed #fff1d0;outline-offset:7px}
+.bx3 dialog{width:57.74vw;height:57.74vh}.bx3 dialog::backdrop{background:none}
+/* a phone keeps its buttons full size and only the picture shrinks */
+body.sm canvas{width:57.7vw;height:57.7vh;left:calc(var(--sw) + 12px);top:21.15vh;outline:3px dashed #fff1d0;outline-offset:7px}
+@media(max-aspect-ratio:1/1){body.sm canvas{width:92vw;height:32vh;left:4vw;top:36vh}}
+@media(prefers-reduced-motion:reduce){#hoop.go #hp-ndl{animation:none}}
+
+/* the sewn hoop the game opens through */
 #hoop{position:fixed;inset:0;z-index:8;overflow:hidden;background:#3a2517;pointer-events:none}#hoop.boot,#hoop.cut{z-index:55;pointer-events:auto}
 #hoop>img,#hp-over{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);will-change:transform;max-width:none;opacity:0}#hoop.on>img,#hoop.on #hp-over{opacity:1}
 #hp-over img{position:absolute;inset:0;width:100%;height:100%}#hoop.go #hp-ndl{animation:hp-sew 5s linear infinite}@keyframes hp-sew{to{transform:rotate(360deg)}}
 #hp-tag{position:absolute;left:50%;bottom:max(14px,2.4cqh);transform:translateX(-50%);padding:14px 30px;font:700 clamp(15px,2.2cqh,26px)/1.25 Figtree,system-ui,sans-serif;transition:opacity .25s;white-space:nowrap;background:#f6ead0;color:#1c3157;border-radius:0;box-shadow:0 1px 1px #1a0b0480,0 8px 22px #1a0b0480;outline:2px dashed #d8412f;outline-offset:-7px;text-align:center}
 #hp-nine{display:block;font:400 clamp(22px,3.4cqh,40px)/1.05 "Bagel Fat One",system-ui,sans-serif;color:#c93a2a;margin-bottom:4px}#hp-nine i{font:800 .94em/1 Figtree,system-ui,sans-serif}#hp-tag small{display:block;font-size:clamp(12px,1.4cqh,16px);color:#a13a2c}#hoop:not(.boot) #hp-tag{opacity:0}
-/* the game's own name, over the name of whoever is riding */
-.top .game{display:block;font:400 clamp(15px,1.7cqw,20px)/1.1 "Bagel Fat One",system-ui,sans-serif;color:var(--hay);margin:0 0 3px}.top .game i{font:800 .94em/1 Figtree,system-ui,sans-serif}
-.step{flex-wrap:wrap;max-width:calc(100cqw - 40px)}@container (min-height:481px) or (orientation:portrait){.step{top:calc(clamp(96px,15cqh,118px) + 20px)}}
-@container (max-width:600px){.step{top:132px;max-width:calc(100cqw - 28px);gap:5px}.step button{padding:0 12px}}
-.grid button:focus{outline:3px solid var(--hay);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){#hoop.go #hp-ndl{animation:none}}
 @container (max-height:480px){#hp-tag{padding:8px 24px;font-size:15px}#hp-nine{font-size:20px;margin:0}}
 @container (max-width:480px){#hp-tag{white-space:normal;width:max-content;max-width:calc(100cqw - 24px)}}

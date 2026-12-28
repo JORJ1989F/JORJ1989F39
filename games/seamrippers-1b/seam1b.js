@@ -20,6 +20,10 @@
   };
   const say = () => { const B = window.BEV; if (!B) return; $('hint').textContent = me.hint(B.mode, B.CAST); if (lastHow) $('how').textContent = me.how(lastHow); };
 
+  // the rider you have now, as a picture on the button that changes it
+  const face = () => { try { $('face').style.backgroundPosition = $('grid').children[window.BEV.CI].firstChild.style.backgroundPosition; } catch (e) { /* the cast is still loading */ } };
+  new MutationObserver(face).observe($('who'), { childList: true, characterData: true, subtree: true }); setTimeout(face, 0); addEventListener('load', () => setTimeout(face, 1500));
+
   // back to the ten hoops: the page that opened this one, or the title if nothing did
   $('games').onclick = () => { let to = ''; try { to = sessionStorage.getItem('seam-back') || ''; } catch (e) { } location.href = to || '../seamrippers-beta/index.html' + (/[?&]library/.test(location.search) ? location.search : ''); };
 
