@@ -68,7 +68,12 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .btn.go{background:var(--go);color:var(--got);box-shadow:none;font-weight:900;font-size:calc(var(--t3)*1.12);padding:0 1em;min-height:calc(var(--hit-h)*1.12)}
 .btn.on{box-shadow:inset 0 0 0 2.5px var(--pickc);background:none}
 .btn:hover,.btn:focus{background:var(--hi);color:var(--hit);outline:0}.btn:active{background:var(--thread);color:#1b0d08}.btn[disabled]{opacity:.42;pointer-events:none}
-.btn.sm{font-size:calc(var(--t3)*.78);min-height:calc(var(--hit-h)*.86);padding:0 .65em}.touch .btn.sm{min-height:44px}.btn.sm small{font:500 .8em var(--b);opacity:.8}.chips{gap:var(--s1)}
+.btn.sm{font-size:calc(var(--t3)*.78);min-height:calc(var(--hit-h)*.86);padding:0 .65em}.touch .btn.sm{min-height:44px}
+/* a choice that has a picture carries it on its left edge */
+.btn.pic{display:flex;align-items:center;gap:.5em;padding:0 .6em 0 0;overflow:hidden;text-align:left}.btn.pic i{align-self:stretch;width:calc(var(--hit-h)*1.35);flex:none;background:var(--soft) 50%/cover}
+.bits{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}.bits .btn.pic{min-height:calc(var(--hit-h)*1.12)}.bits i{background:#0000 url(art/pieces.webp) calc(var(--i)*100%/23) 50%/2400% 100%}
+.panel:has(.quilt)>h2{position:sticky;top:calc(var(--s4)*-1);z-index:3;background:var(--denim);margin:calc(var(--s2)*-1) -8px 0;padding:var(--s2) 8px}
+.go{white-space:nowrap}.btn.sm small{font:500 .8em var(--b);opacity:.8}.chips{gap:var(--s1)}
 /* the way on is always in reach: it stays at the foot of the sheet while the rest scrolls behind it */
 .denim:not(.replay)>.row:has(>.go){position:sticky;bottom:0;order:8;z-index:2;margin:auto calc(var(--mg)*-.4) calc((var(--s3) + var(--sb))*-1) -8px;padding:var(--s2) 8px calc(var(--s2) + var(--sb));background:var(--denim);box-shadow:0 -1.5px 0 var(--line);gap:var(--s1) var(--s2)}
 
@@ -186,7 +191,7 @@ body.touch .tip{bottom:auto;top:26%}
 .bal i{position:absolute;left:50%;top:calc(var(--u)*-.4);width:calc(var(--u)*.6);height:calc(var(--u)*2.8);margin-left:calc(var(--u)*-.3);background:var(--cherry);transform-origin:50% calc(var(--u)*7.9);box-shadow:0 2px 6px #0008}
 .bal.v{left:auto;right:18%;top:38%;transform:rotate(90deg)}
 .msg{position:absolute;left:50%;top:22%;transform:translateX(-50%);font-size:calc(var(--u)*2.7);text-align:center;text-shadow:0 3px 0 #0d1a36,0 6px 16px #000a;width:90%}
-.tip{position:absolute;left:calc(var(--u)*2);bottom:calc(var(--u)*2);max-width:32ch;font:600 calc(var(--u)*1.25)/1.35 var(--b);text-shadow:0 1px 6px #000c;color:#fff}
+.tip{position:absolute;left:calc(var(--u)*2);bottom:calc(var(--u)*2);max-width:34ch;padding:.5em .8em;background:#141c2be0;font:600 calc(var(--u)*1.25)/1.4 var(--b);color:#fffaf0}.tip:empty{display:none}
 
 .sn{font-variant-numeric:tabular-nums;text-shadow:0 2px 0 #0d1a36cc,0 3px 12px #000a}
 .sn-l{position:absolute;left:calc(var(--u)*2);top:calc(var(--u)*1.6)}.sn-tot{font-size:calc(var(--u)*3);line-height:1}.sn-sec{font:700 calc(var(--u)*1.35)/1.5 var(--b);margin-top:calc(var(--u)*.5)}.sn-sec em{font-style:normal;margin-left:.6em;color:#ffb0a0}.sn-sec em.up{color:#a8f0c0}
