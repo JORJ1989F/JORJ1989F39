@@ -26,7 +26,7 @@
   --s1:clamp(3px,.5cqh,6px);--s2:clamp(7px,1.3cqh,13px);--s3:clamp(12px,2.4cqh,26px);--s4:clamp(18px,4.4cqh,52px);--mg:clamp(32px,3.4cqw,54px);--hit-h:clamp(32px,4.4cqh + 12px,48px);--sheet:clamp(330px,47cqw,640px)}
 .touch{--hit-h:44px}
 *{box-sizing:border-box;min-width:0;border-radius:0}
-.denim [data-a],.denim input,.denim select{scroll-margin:64px 0 96px}
+.denim [data-a],.denim input,.denim select{scroll-margin:72px 0 124px}
 html,body{margin:0;height:100%;background:var(--table);color:var(--ink);font:500 16px/1.45 var(--b);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;background:var(--table)}
 [hidden]{display:none!important}
@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .tag{display:flex;align-items:baseline;gap:.55em;text-align:left;min-height:var(--hit-h);padding:0 10px;font:700 var(--t3)/1 var(--c);align-items:center;white-space:nowrap}
 .tag small{overflow:hidden;text-overflow:ellipsis;font:500 var(--t1)/1.3 var(--b);color:color-mix(in srgb,currentColor 76%,transparent)}
 .play .tag:first-child{font:900 var(--t4)/1 var(--c);min-height:calc(var(--hit-h)*1.3)}
-.rest{display:flex;flex-wrap:wrap;margin:var(--s2) 0 0 -10px;padding-top:var(--s2)}.rest .tag{font-size:calc(var(--t3)*.8);min-height:calc(var(--hit-h)*.82)}.rest .tag small{display:none}
+.rest{display:flex;flex-wrap:wrap;margin:var(--s2) 0 0 -10px;padding-top:var(--s2)}.rest .tag{font-size:calc(var(--t3)*.8);min-height:max(24px,calc(var(--hit-h)*.82))}.rest .tag small{display:none}
 .touch .rest .tag{min-height:44px}
 .solo h2{margin-bottom:auto}.solo nav{padding-top:var(--s3)}
 .solo .tag{min-height:calc(var(--hit-h)*1.25)}
@@ -71,9 +71,11 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .btn.sm{font-size:calc(var(--t3)*.78);min-height:calc(var(--hit-h)*.86);padding:0 .65em}.touch .btn.sm{min-height:44px}
 /* a choice that has a picture carries it on its left edge */
 .btn.pic{display:flex;align-items:center;gap:.5em;padding:0 .6em 0 0;overflow:hidden;text-align:left}.btn.pic i{align-self:stretch;width:calc(var(--hit-h)*1.35);flex:none;background:var(--soft) 50%/cover}
-.bits{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}.bits .btn.pic{min-height:calc(var(--hit-h)*1.12)}.bits i{background:#0000 url(art/pieces.webp) calc(var(--i)*100%/23) 50%/2400% 100%}
+.bits{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}.bits .btn.pic{min-height:calc(var(--hit-h)*1.12)}.bits .btn.pic i{background:#0000 url(art/pieces.webp) calc(var(--i)*100%/23) 50%/2400% 100%}
 .panel:has(.quilt)>h2{position:sticky;top:calc(var(--s4)*-1);z-index:3;background:var(--denim);margin:calc(var(--s2)*-1) -8px 0;padding:var(--s2) 8px}
-.go{white-space:nowrap}.btn.sm small{font:500 .8em var(--b);opacity:.8}.chips{gap:var(--s1)}
+.row:not(.bits):has(>.pic){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(132px,48%),1fr))}
+.btn{white-space:nowrap}.whl .btn,.denim>.row .btn small{white-space:normal}
+.denim>.row:has(>.go):not(:has(>:nth-child(4))){flex-wrap:nowrap}.denim>.row:has(>.go):not(:has(>:nth-child(4)))>.btn{padding:0 clamp(7px,.6em,12px);flex:0 1 auto}.denim>.row:has(>.go)>.btn.go{padding:0 clamp(10px,.9em,24px)}.btn.sm small{font:500 .8em var(--b);opacity:.8}.chips{gap:var(--s1)}
 /* the way on is always in reach: it stays at the foot of the sheet while the rest scrolls behind it */
 .denim:not(.replay)>.row:has(>.go){position:sticky;bottom:0;order:8;z-index:2;margin:auto calc(var(--mg)*-.4) calc((var(--s3) + var(--sb))*-1) -8px;padding:var(--s2) 8px calc(var(--s2) + var(--sb));background:var(--denim);box-shadow:0 -1.5px 0 var(--line);gap:var(--s1) var(--s2)}
 
@@ -273,3 +275,6 @@ body:not(.playing) #touch{display:none}
 .bx3 #box{inset:auto;left:21.13%;top:21.13%;width:57.74%;height:57.74%;box-shadow:0 0 0 1px #000}
 .bx3 #hud{--u:clamp(7px,calc((1.02cqmin + .28cqw)*1.15),16px)}.bx3 .tip{font-size:max(12px,calc(var(--u)*1.25))}.bx3 .sn-m i,.bx3 .sn-sec{font-size:max(12px,calc(var(--u)*1.4))}
 @container (orientation:portrait){.bx3 #hud{--u:5.6px}}
+
+/* small screens: buttons at the bottom stay clear of the 'last updated' line in the corner */
+body.touch{--sb:max(18px,env(safe-area-inset-bottom,0px))}

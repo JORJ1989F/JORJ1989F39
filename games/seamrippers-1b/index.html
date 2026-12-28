@@ -2,7 +2,7 @@
 <!-- Seamrippers 1B. Opened from the title screen in ../seamrippers-beta/.
      Produced by Jack Orville Rose Jr -->
 <html lang="en"><head><meta charset="utf-8"><script>/* the pause tab keeps to one clear spot unless the player moves it */try{const k='gamekit:seamrippers-1b:tab';localStorage.getItem(k)||localStorage.setItem(k,'.3')}catch(e){}</script>
-<script src="../shared/gamekit.js" data-game="seamrippers-1b" data-esc="1" data-move="arrows" data-btn="Ollie:Space,Flip:KeyJ,Grab:KeyK,Grind:KeyL" data-pad="Space,KeyK,KeyJ,KeyL,,,F13" data-levels="open"></script>
+<script src="../shared/worksave.js"></script><script src="../shared/gamekit.js?v=2" data-game="seamrippers-1b" data-esc="1" data-move="arrows" data-btn="Ollie:Space,Flip:KeyJ,Grab:KeyK,Grind:KeyL" data-pad="Space,KeyK,KeyJ,KeyL,,,F13" data-levels="open"></script>
 <!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <title>Seamrippers 1B</title>
 <meta name="author" content="Produced by Jack Orville Rose Jr">
@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#24447a">
 <link rel="icon" href="art/icon-180.png"><link rel="apple-touch-icon" href="art/icon-180.png">
-<link rel="modulepreload" href="./vendor/three.module.min.js?v=2">
+<link rel="modulepreload" href="./vendor/three.module.min.js?v=3">
 <link rel="preload" as="fetch" href="./cast.json" crossorigin><link rel="preload" as="fetch" href="./props.json" crossorigin><link rel="preload" as="fetch" href="./moves.json" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/bagel-fat-one.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="./fonts/figtree-700.woff2" crossorigin>
 <style>
@@ -26,7 +26,7 @@ h1{font-size:clamp(26px,4.4cqw,46px)}
 .top,.tabs{z-index:1}
 .top{position:fixed;left:20px;top:16px;text-shadow:0 2px 10px #0007;pointer-events:none;max-width:60cqw}
 .top p{margin:4px 0 0}
-button{font:700 16px Figtree,sans-serif;border:0;border-radius:999px;min-height:44px;padding:0 18px;background:var(--milk);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button{font:700 16px Figtree,sans-serif;border:0;border-radius:0;min-height:44px;padding:0 18px;background:var(--milk);color:var(--ink);cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--hay);outline-offset:2px}
 .tabs{position:fixed;right:16px;top:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:46cqw}
 .tabs [aria-pressed=true]{background:var(--pink)}
@@ -35,38 +35,38 @@ button:focus-visible{outline:3px solid var(--hay);outline-offset:2px}
 .pad{position:fixed;right:16px;bottom:18px;display:grid;grid-template-columns:repeat(2,minmax(84px,1fr));gap:8px}
 .steer{position:fixed;left:16px;bottom:140px;display:none;gap:8px}
 @media(pointer:coarse){.steer{display:flex}}
-.card{position:fixed;right:16px;bottom:18px;width:min(380px,calc(100cqw - 32px));max-height:58cqh;overflow:auto;background:var(--milk);color:var(--ink);border-radius:22px;padding:20px}
+.card{position:fixed;right:16px;bottom:18px;width:min(380px,calc(100cqw - 32px));max-height:58cqh;overflow:auto;background:var(--milk);color:var(--ink);border-radius:0;padding:20px}
 .card h2{font-size:24px}.card p{margin:8px 0 12px}
 .emo{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.emo button{background:var(--pink);padding:0 14px}
 .card ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.card li{border-radius:12px;padding:8px 12px;color:#fff;font-weight:700}
+.card li{border-radius:0;padding:8px 12px;color:#fff;font-weight:700}
 .card li small{display:block;font-size:13px;font-weight:500}
 .demo{position:fixed;left:16px;right:16px;bottom:16px;z-index:1;text-shadow:0 2px 12px #000a}
 .demo h2{font-size:clamp(28px,5.4cqw,56px)}.demo p{margin:4px 0 12px;font-weight:700;font-size:18px;color:var(--hay)}
 .reel{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.reel button{flex:none;padding:0 14px;background:#fff8ecd9}.reel [aria-current=true]{background:var(--pink)}
 body.dm #box::before{content:'';position:fixed;inset:auto 0 0;height:240px;z-index:1;background:linear-gradient(#2a1c1e00,#2a1c1ecc);pointer-events:none}
 .step{position:fixed;left:20px;top:clamp(96px,15cqh,118px);display:flex;gap:6px;z-index:1}.step button{min-height:38px;padding:0 14px;background:#fff8ecd9}.step #prev,.step #next{font-size:22px;padding:0 16px}.step [aria-pressed=true]{background:var(--hay)}
-.two{display:grid;grid-template-columns:3fr 2fr;gap:6px;margin:4px 0 10px}select,input{font:600 16px Figtree,sans-serif;min-height:44px;border:2px solid #2a1c1e33;border-radius:12px;padding:0 10px;background:#fff;color:var(--ink);width:100%}.card label{font-weight:700}.dim{font-size:15px;color:#6a5450}
-dialog{border:0;padding:0;background:#24447a;color:var(--milk);width:min(1100px,100cqw);max-width:none;height:min(860px,100cqh);max-height:none;border-radius:22px;margin:auto}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0b1220b8}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:6px;margin:4px 0 10px}select,input{font:600 16px Figtree,sans-serif;min-height:44px;border:2px solid #2a1c1e33;border-radius:0;padding:0 10px;background:#fff;color:var(--ink);width:100%}.card label{font-weight:700}.dim{font-size:15px;color:#6a5450}
+dialog{border:0;padding:0;background:#24447a;color:var(--milk);width:min(1100px,100cqw);max-width:none;height:min(860px,100cqh);max-height:none;border-radius:0;margin:auto}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0b1220b8}
 .ph{display:flex;gap:8px;align-items:center;padding:16px;flex-wrap:wrap}.ph h2{font-size:26px;margin-right:auto}.ph input{flex:1 1 200px;width:auto}
 .grid{flex:1;overflow-y:auto;padding:0 16px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px;align-content:start;grid-auto-rows:max-content}
-.grid button{border-radius:14px;padding:0 0 8px;min-height:0;display:block;text-align:center;overflow:hidden;background:var(--milk);line-height:1.2}.grid button[aria-current=true]{background:var(--pink)}.grid i{display:block;aspect-ratio:4/3;background:url(thumbs.webp) 0 0/1800% 1900%;margin-bottom:6px}.grid b{display:block;font-size:14px;padding:0 6px}.grid small{font-size:13px;font-weight:500;color:#6a5450}
-#busy{position:fixed;inset:auto 0 45%;margin:auto;width:max-content;max-width:90cqw;background:var(--milk);color:var(--ink);border-radius:999px;padding:12px 22px;font-weight:700;z-index:3}
+.grid button{border-radius:0;padding:0 0 8px;min-height:0;display:block;text-align:center;overflow:hidden;background:var(--milk);line-height:1.2}.grid button[aria-current=true]{background:var(--pink)}.grid i{display:block;aspect-ratio:4/3;background:url(thumbs.webp) 0 0/1800% 1900%;margin-bottom:6px}.grid b{display:block;font-size:14px;padding:0 6px}.grid small{font-size:13px;font-weight:500;color:#6a5450}
+#busy{position:fixed;inset:auto 0 45%;margin:auto;width:max-content;max-width:90cqw;background:var(--milk);color:var(--ink);border-radius:0;padding:12px 22px;font-weight:700;z-index:3}
 @container (max-width:600px){.step{top:112px;left:14px}.top{left:14px;max-width:54cqw}.top h1{font-size:22px}.top p{font-size:14px;line-height:1.3}.tabs{right:10px;max-width:42cqw;gap:5px}.tabs button{padding:0 13px}.ph h2{flex:1 1 100%}}@media (max-width:600px){dialog{border-radius:0;height:100dvh}}
 [hidden]{display:none!important}
 /* the box: the whole game on a third of the page (../seamrippers-beta/js/box.js) */
 #box{position:fixed;inset:0;overflow:hidden;container-type:size;contain:strict}
 .bx3 body,body.sm{background:#24447a repeating-linear-gradient(45deg,#ffffff0a 0 3px,#0000 3px 6px)}
-.bx3 #box{inset:auto;left:21.13%;top:21.13%;width:57.74%;height:57.74%;border-radius:14px;outline:3px dashed #fff1d0;outline-offset:7px}
-.bx3 dialog{width:57.74vw;height:57.74vh;border-radius:14px}.bx3 dialog::backdrop{background:none}
+.bx3 #box{inset:auto;left:21.13%;top:21.13%;width:57.74%;height:57.74%;border-radius:0;outline:3px dashed #fff1d0;outline-offset:7px}
+.bx3 dialog{width:57.74vw;height:57.74vh;border-radius:0}.bx3 dialog::backdrop{background:none}
 /* a phone keeps its buttons full size and only the picture shrinks */
-body.sm canvas{width:57.7vw;height:57.7vh;left:21.15vw;top:21.15vh;border-radius:18px;outline:3px dashed #fff1d0;outline-offset:7px}body.sm #box::after,body.dm.sm #box::before{display:none}
+body.sm canvas{width:57.7vw;height:57.7vh;left:21.15vw;top:21.15vh;border-radius:0;outline:3px dashed #fff1d0;outline-offset:7px}body.sm #box::after,body.dm.sm #box::before{display:none}
 @media(max-aspect-ratio:1/1){body.sm canvas{width:92vw;height:36.2vh;left:4vw;top:27vh}}
 @container (max-height:480px) and (orientation:landscape){h1{font-size:24px}button{min-height:36px;font-size:15px;padding:0 14px}.step{top:92px}.step button{min-height:32px}.demo h2{font-size:28px}.demo p{margin:2px 0 8px;font-size:16px}.score{font-size:30px}.card{padding:14px;max-height:62cqh;width:330px}.top p{font-size:14px}}
-.step select{width:auto;min-height:38px;border:0;border-radius:999px;padding:0 10px;background:#fff8ecd9;font:700 16px Figtree,sans-serif;cursor:pointer}@container (max-height:480px) and (orientation:landscape){.step select{min-height:32px;font-size:15px}}
+.step select{width:auto;min-height:38px;border:0;border-radius:0;padding:0 10px;background:#fff8ecd9;font:700 16px Figtree,sans-serif;cursor:pointer}@container (max-height:480px) and (orientation:landscape){.step select{min-height:32px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="seam1b.css?v=1.1"></head><body>
-<script src="../seamrippers-beta/js/box.js?v=0.9.11"></script>
+<link rel="stylesheet" href="seam1b.css?v=1.2"></head><body>
+<script src="../seamrippers-beta/js/box.js?v=0.9.12"></script>
 <div id="box">
 <canvas id="c" aria-label="3D skate level with a plush cow skateboarding"></canvas>
 <div class="top"><b class="game">Seamrippers <i>1B</i></b><h1 id="who">Field Expert Bev</h1><p id="hint">Arrows steer, Space to ollie, then J flip, K grab, L grind</p></div>
@@ -85,10 +85,10 @@ body.sm canvas{width:57.7vw;height:57.7vh;left:21.15vw;top:21.15vh;border-radius
 <div id="busy" role="status" hidden></div>
 </div>
 <dialog id="pick" aria-label="Choose an animal"><div class="ph"><h2>Pick a rider</h2><input id="q" type="search" placeholder="Search 326 animals" autocomplete="off" aria-label="Search the cast"><button id="rand">Surprise me</button><button id="shut">Close</button></div><div class="grid" id="grid"></div></dialog>
-<script src="../seamrippers-beta/js/hoop.js?v=0.9.11" data-base="../seamrippers-beta/"></script>
-<script src="seam1b.js?v=1.1"></script>
+<script src="../seamrippers-beta/js/hoop.js?v=0.9.12" data-base="../seamrippers-beta/"></script>
+<script src="seam1b.js?v=1.2"></script>
 <script type="module">
-import * as T from './vendor/three.module.min.js?v=2';
+import * as T from './vendor/three.module.min.js?v=3';
 await SEAM1B.step(.15);
 const $=i=>document.getElementById(i),V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),mob=matchMedia('(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(4242);
@@ -699,4 +699,5 @@ $('q').oninput=e=>{const q=e.target.value.trim().toLowerCase();[...$('grid').chi
 $('prev').onclick=()=>pick(CI-1);$('next').onclick=()=>pick(CI+1);addEventListener('hashchange',()=>{const i=pickName(location.hash.slice(1));if(i>=0&&i!=CI)pick(i)});
 mode=still?'meet':'demo';{const i=pickName(location.hash.slice(1));await pick(i>=0?i:pickName('cow'),true)}await SEAM1B.step(.95);
 let shown=0;R.compile(S,cam);if(!location.search.includes('stop'))requestAnimationFrame(t=>{last=t;loop(t)});await SEAM1B.step(1);SEAM1B.open(()=>++shown>6);
-</script></body></html>
+</script><script src="../shared/stamp.js?v=2" data-updated="2026-12-28 12:00 ET"></script>
+</body></html>

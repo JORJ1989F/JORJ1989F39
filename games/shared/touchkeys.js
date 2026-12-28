@@ -7,8 +7,8 @@
   if (!o || !matchMedia('(pointer: coarse)').matches) return;
   const css = document.createElement('style');
   css.textContent = `#tk{position:fixed;inset:0;z-index:50;pointer-events:none;-webkit-user-select:none;user-select:none}#tk>div{display:none}#tk>div.on{display:block}
-#tk .st,#tk button{position:absolute;pointer-events:auto;touch-action:none;box-sizing:border-box;background:rgba(20,20,20,.55);border:2px solid rgba(255,255,255,.7);color:#fff;font:700 14px system-ui,sans-serif;border-radius:50%;padding:0}
-#tk .st{left:max(10px,env(safe-area-inset-left));bottom:14px;width:124px;height:124px}#tk .st i{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.85)}#tk button.on{background:rgba(255,255,255,.45)}`;
+#tk .st,#tk button{position:absolute;pointer-events:auto;touch-action:none;box-sizing:border-box;background:rgba(20,20,20,.55);border:2px solid rgba(255,255,255,.7);color:#fff;font:700 14px system-ui,sans-serif;border-radius:0;padding:0}
+#tk .st{left:max(10px,env(safe-area-inset-left));bottom:14px;width:124px;height:124px}#tk .st i{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:0;background:rgba(255,255,255,.85)}#tk button.on{background:rgba(255,255,255,.45)}`;
   document.head.appendChild(css);
   const box = document.createElement('div'); box.id = 'tk'; document.body.appendChild(box);
   const KEY = { Space: ' ' }, down = new Set();
