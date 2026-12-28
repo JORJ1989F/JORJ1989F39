@@ -2,6 +2,8 @@
 
 This is where Seamrippers Beta is worked on. It started as a copy of build 11 from JORJ1989F22, with the full history. The released Beta stays in JORJ1989F22, with a copy in JORJ1989F10, until a finished build is put there.
 
+**This is version 0.9 Beta, build 12.** What was tested, what was fixed and what computer it needs: [TESTS.md](TESTS.md).
+
 To play it from the web, open **Settings**, then **Pages**, choose **main** and **/ (root)**, then **Save**.
 
 | Game | Play |
@@ -11,6 +13,19 @@ To play it from the web, open **Settings**, then **Pages**, choose **main** and 
 | Plush Bedlam '99 Beta | [games/plush-bedlam-beta](https://jorj1989f.github.io/JORJ1989F39/games/plush-bedlam-beta/) |
 
 Seamrippers Beta is a remaster in progress of Seamrippers, with ten plush games on one title screen. Two have pages of their own and open from there: Seamrippers 1B, and Plush Bedlam '99 Beta, the wrestling game. The originals are unchanged in JORJ1989F07.
+
+## Saved games
+
+The working version keeps its own saved games. It starts from a copy of the real ones and never writes to them (`games/shared/worksave.js`). That only applies at an address with `/JORJ1989F39/` in it, so a build copied to JORJ1989F22 uses the normal saves.
+
+## The menus
+
+Every menu is a sheet of the game's own cloth, hemmed down one side, with a needle and thread that sews its way to whatever you have chosen.
+
+- `games/seamrippers-beta/style.css`: colors, type sizes and spacing are named at the top and used everywhere below. Each game changes only its cloth and a few colors.
+- `games/seamrippers-beta/js/needle.js`: the needle and thread. It moves only when the choice changes, and jumps straight there when the device asks for less motion.
+- `games/seamrippers-beta/art/places/`: a picture of each of the 92 levels, slopes and events, named by its id. A new place needs one, 320 by 200.
+- `games/seamrippers-beta/art/pieces.webp`: the 24 room pieces, in the order of `PIECES` in `js/rooms.js`.
 
 ## The riders
 

@@ -158,7 +158,7 @@ body.g4{--denim:#ffcb2e;--cherry:#1c62c4;--tape:#ffd84a;--ink:#14263c;--label:#f
 .g3 .denim,.g4 .denim{--hem:repeating-linear-gradient(180deg,var(--pickc) 0 8px,#0000 8px 13px) right 7px top 0/1.5px 100% no-repeat,repeating-linear-gradient(180deg,var(--pickc) 0 8px,#0000 8px 13px) right 12px top 0/1.5px 100% no-repeat}.g3,.g4{--thread:#e0321a}
 body.g5{--denim:#a32234;--cherry:#1d4f8f;--tape:#ffe0a8;--ink:#22304c;--label:#fffaf2;--thread:#ffb02e}.g5 .denim{--weave:repeating-linear-gradient(135deg,#ffffff0d 0 5px,#0000 5px 10px),repeating-linear-gradient(45deg,#00000012 0 5px,#0000 5px 10px)}
 body.g6{--denim:#1f4d3f;--cherry:#d8642a;--tape:#ffd98f;--ink:#16302a;--label:#fffaf0}.g6 .denim{--weave:repeating-linear-gradient(0deg,#ffffff0a 0 3px,#0000 3px 9px),repeating-linear-gradient(90deg,#00000014 0 3px,#0000 3px 9px)}
-body.g7{--denim:#3f2350;--cherry:#1d86a8;--tape:#ffd66b;--ink:#2a1838;--label:#fbf7ff}.g7 .denim{--weave:radial-gradient(circle at 12px 12px,#ffffff10 0 2px,#0000 2.5px) 0 0/24px 24px}
+body.g7{--denim:#3f2350;--cherry:#1d86a8;--tape:#ffd66b;--ink:#2a1838;--label:#fbf7ff}.g7 .denim{--weave:repeating-linear-gradient(90deg,#ffffff08 0 1px,#0000 1px 5px)}
 body.g8{--denim:#1d3f6e;--cherry:#d8482a;--tape:#f4c62e;--ink:#17233a;--label:#fffdf4}.g8 .denim{--weave:repeating-linear-gradient(90deg,#ffffff0d 0 1px,#0000 1px 7px)}
 
 /* ---------------------------------------------------------------- the needle. It lies over the cloth and nothing can press it */
@@ -261,7 +261,7 @@ body:not(.playing) #touch{display:none}
   .home,.solo{padding-top:26px}.panel,.mid{padding-top:30px}.panel{height:66cqh}.mid.opts,.movel,.shelf{height:auto;max-height:none;top:0}.home{max-height:none;top:auto;overflow:visible}
   .home .logo{position:absolute;left:20px;bottom:calc(100% + 14px);color:#fffaf2;text-shadow:0 2px 0 #13213f,0 0 18px #0009}.home .logo h1{font-size:min(19cqw,11cqh)}.home .logo p{color:#ffd98f}.home nav{padding-top:0;margin-top:0}
   .shead{top:-30px;padding-top:22px}.mhead{top:-30px;padding-top:22px}.nine header{gap:4px 14px}.nine h1{font-size:min(12cqw,7cqh)}
-  .hoops{--t:min(26cqw,14.2cqh);grid-template-columns:repeat(3,var(--t));justify-content:space-evenly}.hp9:last-child{grid-column:2}.hp9 small,.hp9.sport small{display:block;position:static;white-space:normal;text-align:center;color:var(--label);font:500 12px/1.15 var(--b);margin-top:2px}
+  .hoops{--t:min(26cqw,14.2cqh);grid-template-columns:repeat(3,var(--t));justify-content:space-evenly}.hp9:last-child{grid-column:2}.hp9.sport small{left:50%;bottom:auto;top:calc(100% + 2px);transform:translateX(-50%);font-size:12px}
   .nine footer{display:grid;gap:6px}.nine .blurb{min-height:2.6em}.hver{top:auto;bottom:max(6px,var(--sb));right:12px;font-size:10px}.slope{grid-template-columns:1fr 1.2fr}}
 /* very short windows: a phone on its side, or a third of a small page */
 @container (max-height:480px) and (orientation:landscape){
@@ -278,3 +278,6 @@ body:not(.playing) #touch{display:none}
 
 /* small screens: buttons at the bottom stay clear of the 'last updated' line in the corner */
 body.touch{--sb:max(18px,env(safe-area-inset-bottom,0px))}
+body.touch .hver{right:62px}
+.nine,body.touch .nine{padding-bottom:22px}
+@container (orientation:portrait) or ((max-width:820px) and (min-height:561px)){.home .logo{bottom:calc(100% + 10px)}.home .logo p{justify-self:start;display:inline-block;margin:0;padding:3px 9px 4px;background:var(--denim);color:var(--on)}}
