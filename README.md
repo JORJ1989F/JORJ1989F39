@@ -2,7 +2,7 @@
 
 This is where Seamrippers Beta is worked on. It started as a copy of build 11 from JORJ1989F22, with the full history. The released Beta stays in JORJ1989F22, with a copy in JORJ1989F10, until a finished build is put there.
 
-**This is version 0.9 Beta, build 12.** What was tested, what was fixed and what computer it needs: [TESTS.md](TESTS.md).
+**This is version 0.9 Beta, build 13.** What was tested, what was fixed and what computer it needs: [TESTS.md](TESTS.md).
 
 To play it from the web, open **Settings**, then **Pages**, choose **main** and **/ (root)**, then **Save**.
 
@@ -39,9 +39,9 @@ Games 1 to 8 have 338 riders: the first crew of 12, and 326 more from house cats
 
 To add an animal, add a line to both lists, at the end of its group.
 
-## The one-third view and Potato
+## The half-page view and Potato
 
-All ten games start small and centered: a third of the page, or a quarter for Plush Bedlam '99. That covers the title, loading, menus and play. **Options, Size on the page** switches to the full page, and the choice holds for all ten. Resolution starts on 4K and goes up to 8K. In the one-third view 4K means a third of a 4K picture, which is every dot a 4K screen has there. If a device cannot keep up, the picture is eased down by itself, never below Potato. Effects start on Potato; raise them there. Seamrippers 1B has the same choices as buttons, and the wrestling game has them in its own options. On a phone the menus stay full size so they can be pressed, and only the play shrinks.
+All ten games start small and centered: half of the page, or a quarter for Plush Bedlam '99. The picture in the half-page box is drawn with the pixels it had when the box was a third of the page, so the bigger box is just as fast. That covers the title, loading, menus and play. **Options, Size on the page** switches to the full page, and the choice holds for all ten. Resolution starts on 4K and goes up to 8K. In the half-page view 4K means a third of a 4K picture. If a device cannot keep up, the picture is eased down by itself, never below Potato. Effects start on Potato; raise them there. Seamrippers 1B has the same choices as buttons, and the wrestling game has them in its own options. On a phone the menus stay full size so they can be pressed, and only the play shrinks.
 
 What makes it quick (`js/box.js`, `js/lean.js`, `js/render.js`, and the frame loop in `js/game.js`):
 

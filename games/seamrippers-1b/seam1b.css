@@ -82,14 +82,14 @@ input{font:500 17px var(--b);min-height:max(40px,var(--hit));border:0;padding:0 
  .card{left:0;right:0;top:auto;width:auto;max-height:33cqh}}
 @media(orientation:portrait){dialog{height:100dvh;width:100%}}
 
-/* the box: the whole game on a third of the page (../seamrippers-beta/js/box.js) */
+/* the box: the whole game on half of the page (../seamrippers-beta/js/box.js) */
 #box{position:fixed;inset:0;overflow:hidden;container-type:size;contain:strict}
 .bx3 body,body.sm{background:var(--cloth) repeating-linear-gradient(45deg,#ffffff0a 0 3px,#0000 3px 6px)}
-.bx3 #box{inset:auto;left:21.13%;top:21.13%;width:57.74%;height:57.74%;outline:3px dashed #fff1d0;outline-offset:7px}
-.bx3 dialog{width:57.74vw;height:57.74vh}.bx3 dialog::backdrop{background:none}
+.bx3 #box{inset:auto;left:14.645%;top:14.645%;width:70.71%;height:70.71%;outline:3px dashed #fff1d0;outline-offset:7px}
+.bx3 dialog{width:70.71vw;height:70.71vh}.bx3 dialog::backdrop{background:none}
 /* a phone keeps its buttons full size and only the picture shrinks */
-body.sm canvas{width:57.7vw;height:57.7vh;left:calc(var(--sw) + 12px);top:21.15vh;outline:3px dashed #fff1d0;outline-offset:7px}
-@media(max-aspect-ratio:1/1){body.sm canvas{width:92vw;height:32vh;left:4vw;top:36vh}}
+body.sm canvas{width:calc(100vw - var(--sw) - 32px);height:70.7vh;left:calc(var(--sw) + 16px);top:14.6vh;outline:3px dashed #fff1d0;outline-offset:7px}
+@media(max-aspect-ratio:1/1){body.sm canvas{width:92vw;height:37vh;left:4vw;top:34vh}}
 @media(prefers-reduced-motion:reduce){#hoop.go #hp-ndl{animation:none}}
 
 /* the sewn hoop the game opens through */

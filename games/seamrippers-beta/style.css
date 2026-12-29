@@ -272,7 +272,7 @@ body:not(.playing) #touch{display:none}
 /* ---------------------------------------------------------------- the window on the page: the whole game on a third of it, in the middle of the table */
 #box{position:fixed;inset:0;overflow:hidden;container-type:size;contain:strict;background:var(--table)}
 .bx3 body{background:repeating-linear-gradient(45deg,#ffffff07 0 2px,#0000 2px 4px),var(--table)}
-.bx3 #box{inset:auto;left:21.13%;top:21.13%;width:57.74%;height:57.74%;box-shadow:0 0 0 1px #000}
+.bx3 #box{inset:auto;left:14.645%;top:14.645%;width:70.71%;height:70.71%;box-shadow:0 0 0 1px #000}
 .bx3 #hud{--u:clamp(7px,calc((1.02cqmin + .28cqw)*1.15),16px)}.bx3 .tip{font-size:max(12px,calc(var(--u)*1.25))}.bx3 .sn-m i,.bx3 .sn-sec{font-size:max(12px,calc(var(--u)*1.4))}
 @container (orientation:portrait){.bx3 #hud{--u:5.6px}}
 

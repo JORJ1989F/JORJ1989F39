@@ -2,7 +2,7 @@
 <!-- Seamrippers 1B. Opened from the title screen in ../seamrippers-beta/.
      Produced by Jack Orville Rose Jr -->
 <html lang="en"><head><meta charset="utf-8"><script>/* the pause tab keeps to one clear spot unless the player moves it */try{const k='gamekit:seamrippers-1b:tab';localStorage.getItem(k)||localStorage.setItem(k,'.3')}catch(e){}</script>
-<script src="../shared/worksave.js"></script><script src="../shared/gamekit.js?v=2" data-game="seamrippers-1b" data-esc="1" data-move="arrows" data-btn="Ollie:Space,Flip:KeyJ,Grab:KeyK,Grind:KeyL" data-pad="Space,KeyK,KeyJ,KeyL,,,F13" data-levels="open"></script><script src="../shared/stamp.js?v=3" data-updated="2026-12-28 16:35 ET" defer></script>
+<script src="../shared/worksave.js"></script><script src="../shared/gamekit.js?v=2" data-game="seamrippers-1b" data-esc="1" data-move="arrows" data-btn="Ollie:Space,Flip:KeyJ,Grab:KeyK,Grind:KeyL" data-pad="Space,KeyK,KeyJ,KeyL,,,F13" data-levels="open"></script><script src="../shared/stamp.js?v=3" data-updated="2026-12-29 13:05 ET" defer></script>
 <!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <title>Seamrippers 1B</title>
 <meta name="author" content="Produced by Jack Orville Rose Jr">
@@ -14,8 +14,8 @@
 <link rel="modulepreload" href="./vendor/three.module.min.js?v=3">
 <link rel="preload" as="fetch" href="./cast.json" crossorigin><link rel="preload" as="fetch" href="./props.json" crossorigin><link rel="preload" as="fetch" href="./moves.json" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/bagel-fat-one.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="./fonts/figtree-700.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="./fonts/sofia-sans-xc-700.woff2" crossorigin>
-<link rel="stylesheet" href="seam1b.css?v=1.4"></head><body>
-<script src="../seamrippers-beta/js/box.js?v=0.9.12"></script>
+<link rel="stylesheet" href="seam1b.css?v=1.5"></head><body>
+<script src="../seamrippers-beta/js/box.js?v=0.9.13"></script>
 <div id="box">
 <canvas id="c" aria-label="3D skate level with a plush cow skateboarding"></canvas>
 <aside class="side">
@@ -37,7 +37,7 @@
 <div id="busy" role="status" hidden></div>
 </div>
 <dialog id="pick" aria-label="Choose an animal"><div class="ph"><h2>Pick a rider</h2><input id="q" type="search" placeholder="Search 326 animals" autocomplete="off" aria-label="Search the cast"><button id="rand">Surprise me</button><button id="shut">Close</button></div><div class="grid" id="grid"></div></dialog>
-<script src="../seamrippers-beta/js/hoop.js?v=0.9.12" data-base="../seamrippers-beta/"></script>
+<script src="../seamrippers-beta/js/hoop.js?v=0.9.13" data-base="../seamrippers-beta/"></script>
 <script src="seam1b.js?v=1.4"></script>
 <script type="module">
 import * as T from './vendor/three.module.min.js?v=3';
